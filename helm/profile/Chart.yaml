@@ -1,0 +1,4 @@
+apiVersion: v2
+name: profile
+description: Personal page served by nginx
+version: 0.1.0

@@ -1,0 +1,8 @@
+name: Franco Pocatino
+message: Hello from Kubernetes.
+color: "#7c3aed"
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: 1.30-alpine
