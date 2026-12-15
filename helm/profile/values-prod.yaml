@@ -1,3 +1,5 @@
 environment: prod
 color: "#7c3aed"
-replicaCount: 3
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
