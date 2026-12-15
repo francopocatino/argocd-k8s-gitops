@@ -3,3 +3,7 @@ color: "#7c3aed"
 autoscaling:
   minReplicas: 2
   maxReplicas: 6
+canary:
+  steps:
+    - setWeight: 50
+    - pause: {}

@@ -1,0 +1,53 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+      annotations:
+        checksum/page: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: nginx
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          env:
+            - name: NGINX_ENVSUBST_OUTPUT_DIR
+              value: /usr/share/nginx/html
+            - name: PAGE_NAME
+              value: {{ .Values.name | quote }}
+            - name: PAGE_MESSAGE
+              value: {{ .Values.message | quote }}
+            - name: PAGE_COLOR
+              value: {{ .Values.color | quote }}
+            - name: PAGE_ENV
+              value: {{ .Values.environment | quote }}
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: page
+              mountPath: /etc/nginx/templates/index.html.template
+              subPath: index.html.template
+      volumes:
+        - name: page
+          configMap:
+            name: {{ .Release.Name }}-page
+  strategy:
+    canary:
+      steps:
+        {{- toYaml .Values.canary.steps | nindent 8 }}

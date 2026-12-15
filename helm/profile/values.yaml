@@ -7,6 +7,9 @@ autoscaling:
   maxReplicas: 4
   cpuUtilization: 70
 
+canary:
+  steps: []
+
 image:
   repository: nginx
   tag: 1.30-alpine
