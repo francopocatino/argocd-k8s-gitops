@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: profile-helm-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/francopocatino/argocd-k8s-gitops.git
+    targetRevision: main
+    path: helm/profile
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: profile-helm-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -21,7 +21,7 @@ data:
       <main>
         <h1>{{ .Values.name }}</h1>
         <p>{{ .Values.message }}</p>
-        <small>Helm chart, synced by Argo CD. <a href="https://github.com/francopocatino/argocd-k8s-gitops">Source</a></small>
+        <small>Helm chart, {{ .Values.environment }} values, synced by Argo CD. <a href="https://github.com/francopocatino/argocd-k8s-gitops">Source</a></small>
       </main>
     </body>
     </html>

@@ -1,5 +1,6 @@
 name: Franco Pocatino
 message: Hello from Kubernetes / k8s enjoyer.
+environment: default
 color: "#7c3aed"
 replicaCount: 2
 
