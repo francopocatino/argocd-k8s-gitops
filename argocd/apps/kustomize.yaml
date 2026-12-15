@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: profile-kustomize
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: https://github.com/francopocatino/argocd-k8s-gitops.git
+        revision: main
+        directories:
+          - path: kustomize/overlays/*
+  template:
+    metadata:
+      name: "profile-{{ .path.basename }}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/francopocatino/argocd-k8s-gitops.git
+        targetRevision: main
+        path: "{{ .path.path }}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "profile-{{ .path.basename }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
