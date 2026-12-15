@@ -1,20 +1,21 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: profile-helm
+  name: argo-rollouts
   namespace: argocd
 spec:
   project: default
   source:
-    repoURL: https://github.com/francopocatino/argocd-k8s-gitops.git
-    targetRevision: main
-    path: helm/profile
+    repoURL: https://argoproj.github.io/argo-helm
+    chart: argo-rollouts
+    targetRevision: 2.44.1
   destination:
     server: https://kubernetes.default.svc
-    namespace: profile-helm
+    namespace: argo-rollouts
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - ServerSideApply=true

@@ -1,7 +1,14 @@
 name: Franco Pocatino
 message: Hello from Kubernetes / k8s enjoyer.
+environment: default
 color: "#7c3aed"
-replicaCount: 2
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 4
+  cpuUtilization: 70
+
+canary:
+  steps: []
 
 image:
   repository: nginx

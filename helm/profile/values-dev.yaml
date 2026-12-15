@@ -1,0 +1,5 @@
+environment: dev
+color: "#0f766e"
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 2
